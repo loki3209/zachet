@@ -5,7 +5,6 @@ function convertForms() {
   const phi = Math.atan2(b, a);
   const phiDeg = phi * 180 / Math.PI;
   
-  // Функция для преобразования в верхний индекс (Unicode)
   function toSuperscript(str) {
     const superscripts = {
       '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
@@ -16,15 +15,14 @@ function convertForms() {
   }
   
   const phiStr = phi.toFixed(3);
-  const expStr = toSuperscript(`i·${phiStr}`);
+  const expStr = toSuperscript(`i${phiStr}`);
   
   document.getElementById('cRes').innerHTML =
     `Алгебраическая: z = ${a} + ${b}i<br>` +
-    `Тригонометрическая: z = ${r.toFixed(3)}·(cos(${phiStr}) + i·sin(${phiStr}))<br>` +
-    `Показательная: z = ${r.toFixed(3)}·e${expStr}<br>` +
+    `Тригонометрическая: z = ${r.toFixed(3)}(cos(${phiStr}) + isin(${phiStr}))<br>` +
+    `Показательная: z = ${r.toFixed(3)}e${expStr}<br>` +
     `Аргумент: φ = ${phiStr} рад = ${phiDeg.toFixed(2)}°`;
 }
-
 function drawVector() {
   const a = parseFloat(document.getElementById('vA').value);
   const b = parseFloat(document.getElementById('vB').value);
