@@ -1,0 +1,1 @@
+<img src="img/6.jpg" width= "800">
